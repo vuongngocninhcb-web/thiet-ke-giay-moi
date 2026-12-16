@@ -246,19 +246,31 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);justify-self
     <div class="sec" data-for="img">
       <h2>Vùng mờ viền</h2>
       <div class="presets" id="presets">
-        <button data-p="sample">Như mẫu (trái, trên)</button><button data-p="left">Chỉ cạnh trái</button><button data-p="right">Chỉ cạnh phải</button><button data-p="all">Đều 4 cạnh</button><button data-p="oval">Bầu dục</button><button data-p="none">Không mờ</button><button data-p="portrait">Chân dung khung oval</button>
+        <button data-p="sample">Như mẫu (trái, trên)</button><button data-p="left">Chỉ cạnh trái</button><button data-p="right">Chỉ cạnh phải</button><button data-p="all">Đều 4 cạnh</button><button data-p="oval">Bầu dục</button><button data-p="none">Không mờ</button><button data-p="portrait">Chân dung khung oval</button><button data-p="mist">Toả từ tâm, sương mờ</button><button data-p="fadeTop">Tan dần lên trên</button><button data-p="fadeBottom">Tan dần xuống dưới</button><button data-p="fadeLR">Tan hai bên</button>
       </div>
       <h3>Khung giữ lại</h3>
-      <div class="seg" data-seg="frame"><button data-v="rect">Chữ nhật</button><button data-v="ellipse">Bầu dục</button></div>
+      <div class="seg" data-seg="frame"><button data-v="rect">Chữ nhật</button><button data-v="ellipse">Bầu dục</button><button data-v="radial">Toả từ tâm</button></div>
+      <h3>Kiểu chuyển mờ</h3>
+      <div class="seg" data-seg="curve"><button data-v="smooth">Mượt</button><button data-v="gauss">Tự nhiên (sương)</button><button data-v="linear">Đều</button></div>
+      <div id="radBox">
+        <h3>Mờ toả từ tâm ra viền</h3>
+        <label class="row"><span>Vùng rõ nét</span><input type="range" data-k="core" min="0" max="95"><output data-u="%"></output></label>
+        <label class="row"><span>Tầm toả ngang</span><input type="range" data-k="mrx" min="30" max="200"><output data-u="%"></output></label>
+        <label class="row"><span>Tầm toả dọc</span><input type="range" data-k="mry" min="30" max="200"><output data-u="%"></output></label>
+        <label class="row"><span>Dời tâm ngang</span><input type="range" data-k="mcx" min="-90" max="90"><output></output></label>
+        <label class="row"><span>Dời tâm dọc</span><input type="range" data-k="mcy" min="-90" max="90"><output></output></label>
+        <p class="small">Vùng rõ nét nhỏ thì mờ bắt đầu ngay gần tâm và lan rộng ra viền. Tầm toả trên 100% giữ thêm phần góc ảnh; dưới 100% thu gọn vùng hiện. Các thanh mờ từng cạnh bên dưới vẫn cộng thêm vào.</p>
+      </div>
       <h3>Hình dáng đường viền</h3>
       <div class="seg" data-seg="edge"><button data-v="straight">Thẳng</button><button data-v="wave">Gợn sóng</button><button data-v="natural">Tự nhiên</button></div>
       <h3>Kích thước vùng mờ từng cạnh</h3>
-      <label class="row"><span>Cả 4 cạnh</span><input type="range" id="fAll" min="0" max="50" value="0"><output data-u="%">0%</output></label>
-      <label class="row"><span>Trái</span><input type="range" data-k="fL" min="0" max="60"><output data-u="%"></output></label>
-      <label class="row"><span>Phải</span><input type="range" data-k="fR" min="0" max="60"><output data-u="%"></output></label>
-      <label class="row"><span>Trên</span><input type="range" data-k="fT" min="0" max="60"><output data-u="%"></output></label>
-      <label class="row"><span>Dưới</span><input type="range" data-k="fB" min="0" max="60"><output data-u="%"></output></label>
+      <label class="row"><span>Cả 4 cạnh</span><input type="range" id="fAll" min="0" max="100" value="0"><output data-u="%">0%</output></label>
+      <label class="row"><span>Trái</span><input type="range" data-k="fL" min="0" max="100"><output data-u="%"></output></label>
+      <label class="row"><span>Phải</span><input type="range" data-k="fR" min="0" max="100"><output data-u="%"></output></label>
+      <label class="row"><span>Trên</span><input type="range" data-k="fT" min="0" max="100"><output data-u="%"></output></label>
+      <label class="row"><span>Dưới</span><input type="range" data-k="fB" min="0" max="100"><output data-u="%"></output></label>
       <label class="row"><span>Độ mờ viền</span><input type="range" data-k="soft" min="0" max="100"><output></output></label>
+      <p class="small">Kích thước từng cạnh: bề rộng dải mờ (tối đa 100%, tức mờ dần qua hết ảnh). Độ mờ viền: càng cao phần mờ càng tan, nhạt ra xa. Bấm "Xem mặt nạ ảnh" trên khung để xem vùng giữ lại (trắng) và vùng mờ.</p>
       <div id="waveBox">
         <label class="row"><span>Biên độ sóng</span><input type="range" data-k="amp" min="0" max="100"><output></output></label>
         <label class="row"><span>Số gợn</span><input type="range" data-k="freq" min="1" max="12" step="0.5"><output></output></label>
@@ -397,10 +409,10 @@ function rnd(seed){let s=Math.abs(Math.floor(seed*9301+49297))%233280;return()=>
 
 /* ---------- Dữ liệu mặc định ---------- */
 const COMMON={rot:0,opacity:100,blend:'source-over',vis:true,lock:true,hs:1};
-const IMG_DEF={fL:30,fR:0,fT:20,fB:0,soft:40,frame:'rect',edge:'wave',amp:30,freq:3,seed:1,eblur:30,tint:'#c8102e',tintAmt:30,flip:false,cL:0,cR:0,cT:0,cB:0,bri:100,con:100,sat:100,cutMode:'none',cutThr:50,cutSoft:20,cutKey:'#ffffff',cutTol:25,colorize:false,colC:'#ffd36b',colAmt:100,bw:0,bc:'#d4a640',bdouble:true,sep:0};
+const IMG_DEF={fL:30,fR:0,fT:20,fB:0,soft:40,frame:'rect',curve:'smooth',core:30,mcx:0,mcy:0,mrx:100,mry:100,edge:'wave',amp:30,freq:3,seed:1,eblur:30,tint:'#c8102e',tintAmt:30,flip:false,cL:0,cR:0,cT:0,cB:0,bri:100,con:100,sat:100,cutMode:'none',cutThr:50,cutSoft:20,cutKey:'#ffffff',cutTol:25,colorize:false,colC:'#ffd36b',colAmt:100,bw:0,bc:'#d4a640',bdouble:true,sep:0};
 const BGDEF={fit:'cover',zoom:100,ox:0,oy:0,sx:100,sy:100,rot:0,flip:false,cL:0,cR:0,cT:0,cB:0,bri:100,con:100,sat:100,hue:0,blur:0,tint:'#c8102e',tintMode:'color',tintAmt:0};
 const BGTONE={orig:{bri:100,con:100,sat:100,hue:0,blur:0,tintAmt:0},warm:{bri:100,con:105,sat:110,hue:0,tint:'#d4141c',tintMode:'soft-light',tintAmt:55},gold:{bri:105,con:100,sat:100,hue:0,tint:'#e6a21c',tintMode:'color',tintAmt:45},deep:{bri:70,con:115,sat:90,hue:0,tint:'#5a0a10',tintMode:'multiply',tintAmt:35},bw:{bri:100,con:110,sat:0,hue:0,tintAmt:0},soft:{bri:110,con:85,sat:80,blur:25,tintAmt:0}};
-const EDGE=['fL','fR','fT','fB','soft','frame','edge','amp','freq','seed','eblur','tint','tintAmt'];
+const EDGE=['fL','fR','fT','fB','soft','frame','curve','core','mcx','mcy','mrx','mry','edge','amp','freq','seed','eblur','tint','tintAmt'];
 const TXT_DEF={text:'',group:'free',font:'Be Vietnam Pro',fs:60,bold:false,italic:false,upper:false,align:'center',lh:1.2,ls:0,ftype:'solid',c1:'#ffffff',c2:'#f6cd55',c3:'#b07a12',gdir:'v',stroke:0,strokeC:'#7a0a0a',shadow:true,shC:'#000000',shA:45,shB:6,shX:2,shY:3,glow:0,glowC:'#ffcf3f',depth:0,depthC:'#5e0a0a',warp:'none',warpAmt:30,sx:1,sy:1,mode:'text',tc:'#b3121a',cc:'#3a2a1c',tb:true,cb:false,ci:false,cgap:80,rgap:70,tcol:0};
 const ART={
   plain:{ftype:'solid',stroke:0,shadow:false,glow:0,depth:0},
@@ -506,19 +518,25 @@ function edgeFn(L,idx,closed){
   return s=>A*(0.5+0.5*(0.55*Math.sin(T*F*s+p[0])+0.3*Math.sin(T*f2*s+p[1])+0.15*Math.sin(T*f3*s+p[2])));
 }
 const mcache=new WeakMap();
-const mkey=L=>{const s=size(L);return[L.fL,L.fR,L.fT,L.fB,L.soft,L.frame,L.edge,L.amp,L.freq,L.seed,(s.w/s.h).toFixed(2)].join('|')};
+const mkey=L=>{const s=size(L);return[L.fL,L.fR,L.fT,L.fB,L.soft,L.frame,L.curve,L.core,L.mcx,L.mcy,L.mrx,L.mry,L.edge,L.amp,L.freq,L.seed,(s.w/s.h).toFixed(2)].join('|')};
 function getMask(L){
   const key=mkey(L),old=mcache.get(L);if(old&&old.key===key)return old;
   const s=size(L),ar=+(s.w/s.h).toFixed(2),N=520,mw=Math.max(8,Math.round(ar>=1?N:N*ar)),mh=Math.max(8,Math.round(ar>=1?N/ar:N));
   const m=mk(mw,mh),iv=mk(mw,mh),a1=m.getContext('2d').createImageData(mw,mh),a2=iv.getContext('2d').createImageData(mw,mh);
-  const g=0.35*Math.pow(10,L.soft/100),ramp=t=>t<=0?0:t>=1?1:Math.pow(t*t*(3-2*t),g);
-  const fl=L.fL/100,fr=L.fR/100,ft=L.fT/100,fb=L.fB/100,closed=L.frame==='ellipse',E=[0,1,2,3].map(i=>edgeFn(L,i,closed));
+  const g=0.35*Math.pow(10,L.soft/100),cv=L.curve||'smooth',EG=Math.exp(-6.25);
+  /* t: 0 ở mép ngoài, 1 ở chỗ bắt đầu rõ nét. Mượt: smoothstep; Tự nhiên: đuôi dài kiểu sương (Gauss); Đều: tuyến tính */
+  const ramp=t=>t<=0?0:t>=1?1:Math.pow(cv==='gauss'?(Math.exp(-6.25*(1-t)*(1-t))-EG)/(1-EG):cv==='linear'?t:t*t*(3-2*t),g);
+  const fl=L.fL/100,fr=L.fR/100,ft=L.fT/100,fb=L.fB/100,radial=L.frame==='radial',closed=L.frame==='ellipse'||radial,E=[0,1,2,3].map(i=>edgeFn(L,i,closed));
+  const core=Math.min(.95,Math.max(0,(L.core??30)/100)),ccx=.5+(L.mcx||0)/200,ccy=.5+(L.mcy||0)/200,kx=(L.mrx??100)/100,ky=(L.mry??100)/100;
   const oL=new Float32Array(mh),oR=new Float32Array(mh),oT=new Float32Array(mw),oB=new Float32Array(mw);
   for(let y=0;y<mh;y++){const v=(y+.5)/mh;oL[y]=E[0](v);oR[y]=E[1](v)}
   for(let x=0;x<mw;x++){const u=(x+.5)/mw;oT[x]=E[2](u);oB[x]=E[3](u)}
   const d1=a1.data,d2=a2.data;
   for(let y=0;y<mh;y++){const v=(y+.5)/mh;for(let x=0;x<mw;x++){const u=(x+.5)/mw;let a=1;
-    if(!closed){if(fl>0)a*=ramp((u-oL[y])/fl);if(fr>0&&a)a*=ramp((1-u-oR[y])/fr);if(ft>0&&a)a*=ramp((v-oT[x])/ft);if(fb>0&&a)a*=ramp((1-v-oB[x])/fb)}
+    if(radial){const dx=u-ccx,dy=v-ccy,X=dx/Math.max(.02,(dx<0?ccx:1-ccx)*kx),Y=dy/Math.max(.02,(dy<0?ccy:1-ccy)*ky),r=Math.hypot(X,Y),th=Math.atan2(Y,X);
+      const off=2*E[0]((th+Math.PI)/(2*Math.PI)),edge=1-off;a=r<=core*edge?1:ramp((edge-r)/Math.max(.02,edge*(1-core)));
+      if(fl>0&&a)a*=ramp((u-oL[y])/fl);if(fr>0&&a)a*=ramp((1-u-oR[y])/fr);if(ft>0&&a)a*=ramp((v-oT[x])/ft);if(fb>0&&a)a*=ramp((1-v-oB[x])/fb)}
+    else if(!closed){if(fl>0)a*=ramp((u-oL[y])/fl);if(fr>0&&a)a*=ramp((1-u-oR[y])/fr);if(ft>0&&a)a*=ramp((v-oT[x])/ft);if(fb>0&&a)a*=ramp((1-v-oB[x])/fb)}
     else{const X=(u-.5)*2,Y=(v-.5)*2,r=Math.hypot(X,Y),th=Math.atan2(Y,X),cs=Math.cos(th),sn=Math.sin(th);
       const off=2*E[0]((th+Math.PI)/(2*Math.PI)),f=Math.hypot(2*(cs>=0?fr:fl)*cs,2*(sn>=0?fb:ft)*sn);a=f<0.004?(r<=1-off?1:0):ramp((1-off-r)/f)}
     const i=(y*mw+x)*4,val=Math.round(a*255);d1[i]=d1[i+1]=d1[i+2]=d2[i]=d2[i+1]=d2[i+2]=255;d1[i+3]=val;d2[i+3]=255-val}}
@@ -860,7 +878,7 @@ function syncPanel(){
     if(el.type==='checkbox')el.checked=!!v;else if(el!==document.activeElement||el.type!=='textarea')el.value=v;setOut(el)});
   $$('[data-seg]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===sel[g.dataset.seg])));
   $$('.tog').forEach(b=>b.classList.toggle('on',!!sel[b.dataset.t]));
-  if(sel.type==='img'){$('#waveBox').style.opacity=sel.edge==='straight'?.45:1;$('#cutAI').hidden=sel.cutMode!=='ai';$('#cutKey').hidden=sel.cutMode!=='key'}
+  if(sel.type==='img'){$('#waveBox').style.opacity=sel.edge==='straight'?.45:1;$('#radBox').hidden=sel.frame!=='radial';$$('[data-seg=curve] button').forEach(b=>b.classList.toggle('on',b.dataset.v===(sel.curve||'smooth')));[['core',30],['mrx',100],['mry',100],['mcx',0],['mcy',0]].forEach(([k,d])=>{if(sel[k]===undefined)sel[k]=d});$('#cutAI').hidden=sel.cutMode!=='ai';$('#cutKey').hidden=sel.cutMode!=='key'}
   if(sel.type==='text'){const ag=sel.mode==='agenda';$$('.aOnly').forEach(e=>e.hidden=!ag);$('#secFx').hidden=ag;$$('.gOnly').forEach(e=>e.hidden=sel.ftype!=='grad');const fr=$('[data-k=fs]');fr.max=Math.max(400,Math.round(bg.w/4));fr.value=Math.round(sel.fs);setOut(fr);if(![...$('#fontSel').options].some(o=>o.value===sel.font)){localF.add(sel.font);fillFontSel()}$('#fontSel').value=sel.font}
   if(sel.type==='deco'){const D=DECO[sel.kind];$('#decoTitle').textContent=D.name;$$('[data-show]').forEach(r=>r.hidden=!D.show.includes(r.dataset.show))}
 }
@@ -895,7 +913,11 @@ $$('.tog').forEach(b=>b.addEventListener('click',()=>{if(!sel)return;sel[b.datas
 $('#fAll').addEventListener('input',e=>{if(!sel)return;const v=+e.target.value;sel.fL=sel.fR=sel.fT=sel.fB=v;setOut(e.target);syncPanel();draw()});$('#fAll').addEventListener('change',commit);
 $('#bSeed').onclick=()=>{if(!sel)return;sel.seed=(sel.seed%97)+1;draw();commit()};
 $('#bDecoSeed').onclick=()=>{if(!sel)return;sel.seed=(sel.seed%997)+1;draw();commit()};
-const PRESET={sample:{fL:35,fR:0,fT:22,fB:10,frame:'rect',edge:'natural',amp:35,freq:2,soft:45,eblur:30,tintAmt:30},left:{fL:40,fR:0,fT:0,fB:0,frame:'rect',edge:'wave',amp:30,freq:2.5,soft:40},right:{fL:0,fR:40,fT:0,fB:0,frame:'rect',edge:'wave',amp:30,freq:2.5,soft:40},all:{fL:18,fR:18,fT:18,fB:18,frame:'rect',edge:'straight',soft:40},oval:{fL:20,fR:20,fT:20,fB:20,frame:'ellipse',edge:'straight',soft:40},none:{fL:0,fR:0,fT:0,fB:0,frame:'rect',edge:'straight',eblur:0,tintAmt:0},portrait:{fL:0,fR:0,fT:0,fB:0,frame:'ellipse',edge:'straight',eblur:0,tintAmt:0,bw:3,bdouble:true}};
+const PRESET={sample:{fL:35,fR:0,fT:22,fB:10,frame:'rect',curve:'smooth',edge:'natural',amp:35,freq:2,soft:45,eblur:30,tintAmt:30},left:{fL:40,fR:0,fT:0,fB:0,frame:'rect',edge:'wave',amp:30,freq:2.5,soft:40},right:{fL:0,fR:40,fT:0,fB:0,frame:'rect',edge:'wave',amp:30,freq:2.5,soft:40},all:{fL:18,fR:18,fT:18,fB:18,frame:'rect',edge:'straight',soft:40},oval:{fL:20,fR:20,fT:20,fB:20,frame:'ellipse',edge:'straight',soft:40},none:{fL:0,fR:0,fT:0,fB:0,frame:'rect',edge:'straight',eblur:0,tintAmt:0},portrait:{fL:0,fR:0,fT:0,fB:0,frame:'ellipse',edge:'straight',eblur:0,tintAmt:0,bw:3,bdouble:true},
+  mist:{fL:0,fR:0,fT:0,fB:0,frame:'radial',curve:'gauss',core:20,mrx:110,mry:110,mcx:0,mcy:0,edge:'natural',amp:25,freq:2,soft:35,eblur:40},
+  fadeTop:{fL:0,fR:0,fT:55,fB:0,frame:'rect',curve:'gauss',edge:'natural',amp:25,freq:2,soft:35,eblur:35},
+  fadeBottom:{fL:0,fR:0,fT:0,fB:55,frame:'rect',curve:'gauss',edge:'natural',amp:25,freq:2,soft:35,eblur:35},
+  fadeLR:{fL:35,fR:35,fT:0,fB:0,frame:'rect',curve:'gauss',edge:'natural',amp:25,freq:2,soft:35,eblur:30}};
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sel)return;Object.assign(sel,PRESET[b.dataset.p]);syncPanel();draw();commit()});
 $('#artP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sel)return;Object.assign(sel,ART[b.dataset.a]);syncPanel();syncSize();draw();commit()});
 $('#bCopyAll').onclick=()=>{if(!sel)return;const t=layers.filter(L=>L.type==='img'&&L!==sel);t.forEach(L=>EDGE.forEach(k=>L[k]=sel[k]));draw();commit();toast('Đã áp dụng thiết lập viền cho '+t.length+' ảnh khác')};
